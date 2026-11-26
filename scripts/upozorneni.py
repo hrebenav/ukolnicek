@@ -120,7 +120,11 @@ def main():
     if not zpravy:
         return
 
-    host = os.environ["SMTP_HOST"].strip()
+    host = "".join(os.environ["SMTP_HOST"].split()).lower()
+    if "gmail" in host or "googlemail" in host:  # „gmail“, „gmail.com“, adresa @gmail.com apod.
+        host = "smtp.gmail.com"
+    elif not host.startswith("smtp."):
+        print("Pozor: SMTP_HOST obvykle začíná „smtp.“ (u Gmailu smtp.gmail.com).")
     port = int((os.environ.get("SMTP_PORT") or "465").strip())
     # Heslo aplikace od Googlu se kopíruje s mezerami (často nezlomitelnými) – ty pryč
     user = "".join(os.environ["SMTP_USER"].split())
