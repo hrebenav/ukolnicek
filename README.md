@@ -30,7 +30,7 @@ Anon klíč je veřejný a smí být v repozitáři. Dokud je `config.js` prázd
 
 1. V repozitáři na GitHubu: **Settings → Pages**.
 2. **Source:** *Deploy from a branch*, **Branch:** `main`, složka `/ (root)` → **Save**.
-3. Za minutu bude stránka na `https://hrebenav.github.io/<název-repozitáře>/`.
+3. Za minutu bude stránka na `https://hrebenav.github.io/ukolnicek/`.
 
 ## Bezpečnost
 
