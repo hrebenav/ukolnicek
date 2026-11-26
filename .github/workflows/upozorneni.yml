@@ -1,0 +1,31 @@
+name: Upozornění na nesplněné úkoly
+
+on:
+  schedule:
+    - cron: "13 5 * * *"   # každé ráno 6:13 (v létě 7:13) českého času
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Poslat zkušební e-mail oběma"
+        type: boolean
+        default: true
+
+jobs:
+  upozorneni:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Poslat upozornění
+        run: python scripts/upozorneni.py
+        env:
+          TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test && '1' || '0' }}
+          EMAIL_VERCA: ${{ secrets.EMAIL_VERCA }}
+          EMAIL_MILA: ${{ secrets.EMAIL_MILA }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}

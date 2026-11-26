@@ -3,11 +3,11 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 // ---------- Konstanty ----------
 
 const SLOUPCE = [
-  { key: "Veru", title: "Veru", cls: "c-veru", av: "V" },
+  { key: "Verča", title: "Verča", cls: "c-veru", av: "V" },
   { key: "Míla", title: "Míla", cls: "c-mila", av: "M" },
   { key: "Oba", title: "Oba", cls: "c-oba", av: "V+M" },
 ];
-const LIDE = ["Veru", "Míla"];
+const LIDE = ["Verča", "Míla"];
 const LS_JA = "veru-mila.ja";
 const LS_DEMO = "veru-mila.demo";
 const DEN = 864e5;
@@ -58,8 +58,8 @@ const terminTs = (s) => {
   return new Date(y, m - 1, d).getTime();
 };
 
-const clovek = (n) => (LIDE.includes(n) ? `<b class="${n === "Veru" ? "p-veru" : "p-mila"}">${n}</b>` : "");
-const sloveso = (n, ona, on) => (n === "Veru" ? ona : on);
+const clovek = (n) => (LIDE.includes(n) ? `<b class="${n === "Verča" ? "p-veru" : "p-mila"}">${n}</b>` : "");
+const sloveso = (n, ona, on) => (n === "Verča" ? ona : on);
 const zbyva = (n) => (n === 0 ? "hotovo" : `${n} zbývá`);
 
 function stav(zprava, chyba) {
@@ -129,7 +129,8 @@ function demoApi() {
 let api;
 let ukoly = [];
 let nacteno = false;
-let ja = LIDE.includes(lsGet(LS_JA, null)) ? lsGet(LS_JA, null) : "Veru";
+const ulozenyJa = lsGet(LS_JA, null) === "Veru" ? "Verča" : lsGet(LS_JA, null); // dřív se jmenovala Veru
+let ja = LIDE.includes(ulozenyJa) ? ulozenyJa : "Verča";
 let pro = null;
 
 // ---------- Vykreslení ----------

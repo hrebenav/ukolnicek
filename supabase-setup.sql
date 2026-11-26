@@ -1,4 +1,4 @@
--- Veru & Míla: společný seznam úkolů – nastavení databáze
+-- Verča & Míla: společný seznam úkolů – nastavení databáze
 -- Celý soubor zkopíruj do Supabase → SQL Editor → Run.
 -- Skript jde spustit opakovaně (nic nesmaže).
 
@@ -7,11 +7,11 @@ create table if not exists public.ukoly (
   created_at timestamptz not null default now(),
   nazev text not null check (char_length(btrim(nazev)) between 1 and 80),
   popis text not null default '' check (char_length(popis) <= 200),
-  pro text not null check (pro in ('Veru', 'Míla', 'Oba')),          -- čí je úkol
-  pridal text not null check (pridal in ('Veru', 'Míla')),           -- kdo ho přidal
+  pro text not null check (pro in ('Verča', 'Míla', 'Oba')),          -- čí je úkol
+  pridal text not null check (pridal in ('Verča', 'Míla')),           -- kdo ho přidal
   termin date,                                                       -- nepovinný termín
   hotovo_at timestamptz,                                             -- kdy byl odškrtnut (null = zbývá)
-  hotovo_kdo text check (hotovo_kdo in ('Veru', 'Míla'))
+  hotovo_kdo text check (hotovo_kdo in ('Verča', 'Míla'))
 );
 
 alter table public.ukoly enable row level security;

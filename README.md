@@ -1,18 +1,19 @@
-# Veru & Míla ✅
+# Úkolníček: Verča & Míla ✅
 
-Společný seznam úkolů pro Veru a Mílu. Oba můžou přidávat úkoly sobě i tomu druhému, odškrtávat je i mazat.
+Společný seznam úkolů pro Verču a Mílu. Oba můžou přidávat úkoly sobě i tomu druhému, odškrtávat je i mazat.
 Nikdo se nepřihlašuje, stačí znát odkaz.
 
 ## Jak to funguje
 
-- Úvodní stránka má tři sloupce: **Veru**, **Míla** a **Oba**.
+- Úvodní stránka má tři sloupce: **Verča**, **Míla** a **Oba**.
 - Úkol má **název**, nepovinný **krátký popis** (max. 200 znaků) a nepovinný **termín**.
-- Při přidání se vždy vybírá, **pro koho** úkol je (Veru / Mílu / Oba).
+- Při přidání se vždy vybírá, **pro koho** úkol je (Verču / Mílu / Oba).
 - Úkoly s nejbližším termínem jsou nahoře. Termín do 2 dnů je žlutý, po termínu červený.
 - Odškrtnuté úkoly se přesunou do sbalené sekce **Hotovo** v daném sloupci a zůstávají tam.
-- Přepínač **Jsem Veru / Míla** si každý nastaví jednou (pamatuje si ho prohlížeč). Podle něj se ukazuje, kdo co přidal a odškrtl.
+- Přepínač **Jsem Verča / Míla** si každý nastaví jednou (pamatuje si ho prohlížeč). Podle něj se ukazuje, kdo co přidal a odškrtl.
 - Mazání chce dvě kliknutí (× → „Smazat?“), ať se nic nesmaže omylem.
 - Změny se druhému ukážou hned, bez obnovování stránky.
+- Když úkol s termínem není do termínu odškrtnutý, přijde ráno po termínu **e-mail** tomu, čí úkol je (u „Oba“ oběma). Viz níže.
 
 ## Zprovoznění (jednorázově, cca 5 minut)
 
@@ -32,10 +33,39 @@ Anon klíč je veřejný a smí být v repozitáři. Dokud je `config.js` prázd
 2. **Source:** *Deploy from a branch*, **Branch:** `main`, složka `/ (root)` → **Save**.
 3. Za minutu bude stránka na `https://hrebenav.github.io/ukolnicek/`.
 
+### 3. E-mailová upozornění (GitHub Actions)
+
+Každé ráno kolem 6–7 h se spustí [`scripts/upozorneni.py`](scripts/upozorneni.py). Najde úkoly, kterým **včera** vypršel termín
+a nejsou odškrtnuté, a pošle e-mail tomu, čí úkol je. Za jeden úkol přijde upozornění jen jednou;
+v e-mailu je pro přehled i seznam starších úkolů, které jsou pořád po termínu.
+
+E-mailové adresy a heslo k odesílání **nepatří do repozitáře** (je veřejný). Zadávají se jako tajné proměnné:
+**Settings → Secrets and variables → Actions → New repository secret**.
+
+| Secret | Co do něj |
+| --- | --- |
+| `EMAIL_VERCA` | e-mail Verči |
+| `EMAIL_MILA` | e-mail Míly |
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `465` |
+| `SMTP_USER` | Gmail adresa, ze které se posílá |
+| `SMTP_PASS` | **heslo aplikace** k té Gmail adrese (ne běžné heslo) |
+
+Heslo aplikace pro Gmail: <https://myaccount.google.com/apppasswords> (účet musí mít zapnuté dvoufázové ověření) →
+název třeba `ukolnicek` → **Vytvořit** → zkopírovat 16místný kód do `SMTP_PASS`.
+
+**Vyzkoušení:** záložka **Actions → Upozornění na nesplněné úkoly → Run workflow** pošle oběma zkušební e-mail.
+
+Pozor: GitHub automaticky vypne naplánované spouštění, když se v repozitáři 60 dní nic nezmění. Pak stačí v záložce **Actions** kliknout na **Enable workflow**.
+
 ## Bezpečnost
 
 Kdo zná odkaz, může seznam číst i upravovat. Stránka je skrytá před vyhledávači (`noindex`), ale odkaz neposílej dál, než je potřeba.
 Upravit jde jen odškrtnutí; název a popis existujícího úkolu přepsat nejde (smazat a přidat znovu ano).
+
+## Přejmenování Veru → Verča
+
+Pokud tabulka vznikla ještě s „Veru“, spusť jednou v SQL Editoru [`prejmenovani-verca.sql`](prejmenovani-verca.sql).
 
 ## Technicky
 
