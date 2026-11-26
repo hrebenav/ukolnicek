@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Veru &amp; Míla</title>
+  <meta name="description" content="Společný seznam úkolů Veru a Míly.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235b4b8a'/><path d='M28 52l15 15 30-32' fill='none' stroke='white' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <meta name="theme-color" content="#f3f1f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17141f" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner" hidden>
+    DEMO režim – data se ukládají jen v tomhle prohlížeči. Doplň údaje do <code>config.js</code>.
+  </div>
+  <div class="wrap">
+    <p class="proto" id="status" hidden></p>
+
+    <header>
+      <div class="brand">
+        <div class="duo" aria-hidden="true"><span class="av v">V</span><span class="av m">M</span></div>
+        <div>
+          <h1>Veru <span class="amp">&amp;</span> Míla</h1>
+          <p class="date" id="today"></p>
+        </div>
+      </div>
+      <div class="me" role="group" aria-label="Kdo jsem">
+        <span>Jsem</span>
+        <button type="button" class="pill veru" data-me="Veru" aria-pressed="true">Veru</button>
+        <button type="button" class="pill mila" data-me="Míla" aria-pressed="false">Míla</button>
+      </div>
+    </header>
+
+    <form class="add" id="add">
+      <input type="text" id="title" maxlength="80" placeholder="Co je potřeba udělat?" autocomplete="off" aria-label="Název úkolu">
+      <textarea id="desc" maxlength="200" rows="2" placeholder="Krátký popis (nepovinné)" aria-label="Popis úkolu"></textarea>
+      <div class="add-foot">
+        <div class="add-left">
+          <span class="seg-label">Pro</span>
+          <div class="seg" role="group" aria-label="Čí je úkol">
+            <button type="button" class="pill veru" data-owner="Veru" aria-pressed="false">Veru</button>
+            <button type="button" class="pill mila" data-owner="Míla" aria-pressed="false">Mílu</button>
+            <button type="button" class="pill oba" data-owner="Oba" aria-pressed="false">Oba</button>
+          </div>
+          <label class="due-field" for="due">Termín <input type="date" id="due"></label>
+        </div>
+        <div class="add-right">
+          <span class="count" id="count">0 / 200</span>
+          <button class="btn" id="submit" type="submit" disabled>Přidat</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="board" id="board"></div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
