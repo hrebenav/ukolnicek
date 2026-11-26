@@ -131,7 +131,14 @@ def main():
     with smtp:
         if port != 465:
             smtp.starttls(context=ctx)
-        smtp.login(user, heslo)
+        print(f"Přihlašuji se k {host}:{port} jako {user.split('@')[0][:2]}…@{user.split('@')[-1]}, heslo má {len(heslo)} znaků"
+              f"{' (jen písmena – vypadá jako heslo aplikace)' if heslo.isalpha() and len(heslo) == 16 else ''}.")
+        try:
+            smtp.login(user, heslo)
+        except smtplib.SMTPAuthenticationError as e:
+            sys.exit(f"E-mailový server odmítl jméno nebo heslo: {e.smtp_code} {e.smtp_error.decode(errors='replace')}")
+        except smtplib.SMTPServerDisconnected:
+            sys.exit("E-mailový server při přihlašování ukončil spojení. Zkontroluj SMTP_HOST, SMTP_USER a SMTP_PASS (u Gmailu musí být heslo aplikace).")
         for jmeno, adresa, predmet, txt, htm in zpravy:
             msg = EmailMessage()
             msg["Subject"] = predmet
