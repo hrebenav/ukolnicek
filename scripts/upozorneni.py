@@ -105,7 +105,7 @@ def main():
 
     zpravy = []
     for jmeno, promenna in LIDE.items():
-        adresa = os.environ.get(promenna, "").strip()
+        adresa = "".join(os.environ.get(promenna, "").split())
         if not adresa:
             print(f"Chybí {promenna}, {jmeno} upozornění nedostane.")
             continue
@@ -120,16 +120,18 @@ def main():
     if not zpravy:
         return
 
-    host = os.environ["SMTP_HOST"]
-    port = int(os.environ.get("SMTP_PORT") or 465)
-    user = os.environ["SMTP_USER"]
-    odesilatel = os.environ.get("SMTP_FROM") or user
+    host = os.environ["SMTP_HOST"].strip()
+    port = int((os.environ.get("SMTP_PORT") or "465").strip())
+    # Heslo aplikace od Googlu se kopíruje s mezerami (často nezlomitelnými) – ty pryč
+    user = "".join(os.environ["SMTP_USER"].split())
+    heslo = "".join(os.environ["SMTP_PASS"].replace("\u00a0", " ").split())
+    odesilatel = "".join((os.environ.get("SMTP_FROM") or user).split())
     ctx = ssl.create_default_context()
     smtp = smtplib.SMTP_SSL(host, port, context=ctx, timeout=30) if port == 465 else smtplib.SMTP(host, port, timeout=30)
     with smtp:
         if port != 465:
             smtp.starttls(context=ctx)
-        smtp.login(user, os.environ["SMTP_PASS"])
+        smtp.login(user, heslo)
         for jmeno, adresa, predmet, txt, htm in zpravy:
             msg = EmailMessage()
             msg["Subject"] = predmet
