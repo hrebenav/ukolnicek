@@ -14,6 +14,9 @@ create table if not exists public.ukoly (
   hotovo_kdo text check (hotovo_kdo in ('Verča', 'Míla'))
 );
 
+alter table public.ukoly add column if not exists foto text check (char_length(foto) <= 1500000);         -- zmenšená fotka (data URL)
+alter table public.ukoly add column if not exists foto_male text check (char_length(foto_male) <= 60000); -- náhled do seznamu
+
 alter table public.ukoly enable row level security;
 
 drop policy if exists "cteni" on public.ukoly;
@@ -26,11 +29,11 @@ create policy "pridavani" on public.ukoly for insert to anon with check (hotovo_
 create policy "odskrtavani" on public.ukoly for update to anon using (true) with check (true);
 create policy "mazani" on public.ukoly for delete to anon using (true);
 
--- Práva pro veřejnou stránku. Upravovat jde jen odškrtnutí (název a popis nikdo nepřepíše)
+-- Práva pro veřejnou stránku
 grant usage on schema public to anon;
 grant select, insert, delete on public.ukoly to anon;
 revoke update on public.ukoly from anon;
-grant update (hotovo_at, hotovo_kdo) on public.ukoly to anon;
+grant update (nazev, popis, pro, termin, foto, foto_male, hotovo_at, hotovo_kdo) on public.ukoly to anon;
 
 -- Živé aktualizace: když jeden něco změní, druhému se to hned ukáže
 do $$

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div id="demo-banner" class="demo-banner" hidden>
@@ -29,35 +29,84 @@
           <p class="date" id="today"></p>
         </div>
       </div>
-      <div class="me" role="group" aria-label="Kdo jsem">
-        <span>Jsem</span>
-        <button type="button" class="pill veru" data-me="Verča" aria-pressed="true">Verča</button>
-        <button type="button" class="pill mila" data-me="Míla" aria-pressed="false">Míla</button>
+      <div class="head-right">
+        <div class="me" role="group" aria-label="Kdo jsem">
+          <span>Jsem</span>
+          <button type="button" class="pill veru" data-me="Verča" aria-pressed="true">Verča</button>
+          <button type="button" class="pill mila" data-me="Míla" aria-pressed="false">Míla</button>
+        </div>
+        <button type="button" class="btn add-btn" data-new>+ Přidat úkol</button>
       </div>
     </header>
 
-    <form class="add" id="add">
-      <input type="text" id="title" maxlength="80" placeholder="Co je potřeba udělat?" autocomplete="off" aria-label="Název úkolu">
-      <textarea id="desc" maxlength="200" rows="2" placeholder="Krátký popis (nepovinné)" aria-label="Popis úkolu"></textarea>
-      <div class="add-foot">
-        <div class="add-left">
-          <span class="seg-label">Pro</span>
-          <div class="seg" role="group" aria-label="Čí je úkol">
-            <button type="button" class="pill veru" data-owner="Verča" aria-pressed="false">Verču</button>
-            <button type="button" class="pill mila" data-owner="Míla" aria-pressed="false">Mílu</button>
-            <button type="button" class="pill oba" data-owner="Oba" aria-pressed="false">Oba</button>
-          </div>
-          <label class="due-field" for="due">Termín <input type="date" id="due"></label>
-        </div>
-        <div class="add-right">
-          <span class="count" id="count">0 / 200</span>
-          <button class="btn" id="submit" type="submit" disabled>Přidat</button>
-        </div>
-      </div>
-    </form>
-
     <div class="board" id="board"></div>
   </div>
-  <script type="module" src="app.js?v=3"></script>
+
+  <button type="button" class="fab" data-new aria-label="Přidat úkol">+</button>
+
+  <dialog id="dlg" aria-labelledby="dlg-title">
+    <form id="form" novalidate>
+      <div class="dlg-head">
+        <h2 id="dlg-title">Nový úkol</h2>
+        <button type="button" class="x" data-close aria-label="Zavřít">×</button>
+      </div>
+
+      <label class="fld" for="f-title">
+        <span class="lab">Název</span>
+        <input type="text" id="f-title" maxlength="80" autocomplete="off" placeholder="Co je potřeba udělat?">
+      </label>
+
+      <label class="fld" for="f-desc">
+        <span class="lab">Popis <i>nepovinné</i></span>
+        <textarea id="f-desc" maxlength="200" rows="3" placeholder="Krátký popis"></textarea>
+        <small class="count" id="f-count">0 / 200</small>
+      </label>
+
+      <div class="fld">
+        <span class="lab">Pro koho</span>
+        <div class="seg" role="group" aria-label="Čí je úkol">
+          <button type="button" class="pill veru" data-owner="Verča" aria-pressed="false">Verču</button>
+          <button type="button" class="pill mila" data-owner="Míla" aria-pressed="false">Mílu</button>
+          <button type="button" class="pill oba" data-owner="Oba" aria-pressed="false">Oba</button>
+        </div>
+      </div>
+
+      <div class="fld">
+        <label class="lab" for="f-due">Termín <i>nepovinné</i></label>
+        <div class="due-row">
+          <input type="date" id="f-due">
+          <button type="button" class="linkbtn" id="f-due-clear" hidden>Bez termínu</button>
+        </div>
+      </div>
+
+      <div class="fld">
+        <span class="lab">Fotka <i>nepovinné</i></span>
+        <div class="photo-box" id="f-photo-box" hidden>
+          <img id="f-photo" alt="Fotka k úkolu">
+          <div class="photo-actions">
+            <label class="linkbtn" for="f-file">Vyměnit</label>
+            <button type="button" class="linkbtn danger-text" id="f-photo-remove">Odebrat fotku</button>
+          </div>
+        </div>
+        <label class="ghost" for="f-file" id="f-file-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          Přidat fotku
+        </label>
+        <input type="file" id="f-file" accept="image/*" hidden>
+      </div>
+
+      <p class="dlg-meta" id="f-meta" hidden></p>
+      <p class="dlg-err" id="f-err" hidden></p>
+
+      <div class="dlg-foot">
+        <button type="button" class="danger" id="f-delete" hidden>Smazat</button>
+        <span class="sp"></span>
+        <button type="button" class="ghost" data-close>Zrušit</button>
+        <button type="submit" class="btn" id="f-save">Přidat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js?v=4"></script>
 </body>
 </html>

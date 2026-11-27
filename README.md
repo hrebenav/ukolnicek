@@ -5,13 +5,16 @@ Nikdo se nepřihlašuje, stačí znát odkaz.
 
 ## Jak to funguje
 
-- Úvodní stránka má tři sloupce: **Verča**, **Míla** a **Oba**.
+- Úvodní stránka má tři sloupce: **Verča**, **Míla** a **Oba** – vedle sebe i na telefonu.
+- Nový úkol se přidává tlačítkem **+ Přidat úkol** (na telefonu kulaté **+** vpravo dole).
+- Klepnutím na úkol se otevře okno, kde jde úkol **upravit** (název, popis, pro koho, termín, fotka) nebo **smazat**.
+- K úkolu jde přidat **fotku** (zmenší se na max. 1280 px a uloží do databáze, v seznamu je malý náhled).
 - Úkol má **název**, nepovinný **krátký popis** (max. 200 znaků) a nepovinný **termín**.
 - Při přidání se vždy vybírá, **pro koho** úkol je (Verču / Mílu / Oba).
 - Úkoly s nejbližším termínem jsou nahoře. Termín do 2 dnů je žlutý, po termínu červený.
 - Odškrtnuté úkoly se přesunou do sbalené sekce **Hotovo** v daném sloupci a zůstávají tam.
 - Přepínač **Jsem Verča / Míla** si každý nastaví jednou (pamatuje si ho prohlížeč). Podle něj se ukazuje, kdo co přidal a odškrtl.
-- Mazání chce dvě kliknutí (× → „Smazat?“), ať se nic nesmaže omylem.
+- Mazání chce dvě klepnutí (Smazat → Opravdu smazat?), ať se nic nesmaže omylem.
 - Změny se druhému ukážou hned, bez obnovování stránky.
 - Když úkol s termínem není do termínu odškrtnutý, přijde ráno po termínu **e-mail** tomu, čí úkol je (u „Oba“ oběma). Viz níže.
 
@@ -61,7 +64,11 @@ Pozor: GitHub automaticky vypne naplánované spouštění, když se v repozitá
 ## Bezpečnost
 
 Kdo zná odkaz, může seznam číst i upravovat. Stránka je skrytá před vyhledávači (`noindex`), ale odkaz neposílej dál, než je potřeba.
-Upravit jde jen odškrtnutí; název a popis existujícího úkolu přepsat nejde (smazat a přidat znovu ano).
+Úkoly jde upravovat i mazat.
+
+## Fotky a úpravy
+
+Pokud tabulka vznikla dřív, spusť jednou v SQL Editoru [`fotky-a-upravy.sql`](fotky-a-upravy.sql) (přidá sloupce na fotky a povolí úpravy).
 
 ## Přejmenování Veru → Verča
 
